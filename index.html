@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;900&family=Readex+Pro:wght@300;500;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<title>ملخص Fluid Mechanics للامتحان</title>
+<style>
+:root{color-scheme:light;--bg:#f3f7f9;--card:#fff;--ink:#132b3a;--mute:#4f6673;--line:#cfdde4;--sea:#08657d;--hl:#ffe866}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1b23;--card:#142732;--ink:#e6f0f4;--mute:#a4bac5;--line:#2a4553;--sea:#6fd0e6;--hl:#665708}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.5rem;color:var(--sea);margin:8px 0}
+h2{font-size:1.3rem;margin:24px 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;padding:8px 0;z-index:1}
+button{flex:1;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--sea);font-weight:700}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+p{margin:6px 0}ul{margin:6px 0;padding-inline-start:22px}
+.en,.f{direction:ltr;text-align:left}
+.en{color:var(--mute);font-size:.95rem}
+.f{font-family:Cambria,"Times New Roman",serif;font-size:1.1rem;background:var(--bg);border-radius:6px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+summary{cursor:pointer;color:var(--sea);font-weight:700}
+bdi{unicode-bidi:isolate}
+input[name=v]{position:absolute;opacity:0}
+#home,section{display:none}
+#r0:checked~#home{display:grid;gap:14px;margin-top:20px}
+#r1:checked~#c1,#r2:checked~#c2,#r3:checked~#c3{display:block}
+.big,.back{display:block;cursor:pointer;background:var(--card);border:2px solid var(--sea);border-radius:12px}
+.big{padding:24px;text-align:center;font-size:1.4rem;font-weight:700}
+.big small{display:block;font-size:1rem;font-weight:400;color:var(--mute)}
+.back{position:sticky;top:8px;padding:8px;text-align:center;z-index:1}
+#r1:focus-visible~#home [for=r1],#r2:focus-visible~#home [for=r2],#r3:focus-visible~#home [for=r3]{background:var(--soft)}
+body{font-family:Cairo,Tahoma,sans-serif}
+#r0:checked~#home{display:flex;flex-direction:column;justify-content:center;gap:22px;margin:0;min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px)}
+header,footer{text-align:center}
+header h1{margin:0;font:700 clamp(1.6rem,7vw,2.4rem)/1.5 "Aref Ruqaa",serif;color:var(--ink)}
+header em{display:block;font-style:normal;font-size:clamp(2.6rem,13vw,5rem);color:var(--sea)}
+.wave{width:240px;max-width:70%;color:var(--sea)}
+header p,footer p{margin:4px 0;color:var(--mute)}
+.list{display:grid;gap:12px}
+#home .big{display:flex;align-items:center;gap:16px;padding:14px 18px;text-align:start;border:1px solid var(--line);border-inline-start:6px solid var(--sea);font-size:1.2rem;box-shadow:0 4px 14px #0002}
+.big b{font:700 2.2rem "Aref Ruqaa",serif;color:var(--sea);min-width:32px;text-align:center}
+.big:hover{transform:translateY(-2px)}
+.social{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.social a{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;color:#fff;text-decoration:none;font-weight:700}
+.social svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.wa{background:#137a43}.tg{background:#1673a8}
+:root{--soft:#dff1ee}
+@media(prefers-color-scheme:dark){:root{--soft:#1d3a40}}
+section{counter-reset:k}
+article{counter-increment:k;border:0;border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 6px 20px #0001}
+h3{display:flex;align-items:center;gap:10px;color:var(--sea);border-bottom:2px dashed var(--line);padding-bottom:8px;font-size:1.15rem}
+h3::before{content:counter(k);background:var(--soft);border-radius:50%;min-width:34px;height:34px;display:grid;place-items:center;font-size:.9rem}
+h2{text-align:center;color:var(--sea)}
+ul{list-style:none;padding:0}li{background:var(--soft);border-radius:10px;padding:6px 12px;margin:8px 0}
+.play{width:100%;margin-top:10px;background:var(--soft);border:0;border-radius:12px;font-weight:700;color:var(--ink)}
+canvas{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+input[type=range]{width:100%;accent-color:var(--sea)}
+.cap{font-weight:700;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+figure{margin:10px 0 0}figcaption{text-align:center;font-weight:700;color:var(--sea)}
+canvas{box-shadow:0 4px 12px #0002;margin-top:4px}
+body,button{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+body{line-height:1.9}
+h2,h3,summary,figcaption{font-weight:700}
+.en{font-family:"STIX Two Text",Cambria,serif;font-size:1.05rem}
+.f{font-family:"STIX Two Text",Cambria,"Times New Roman",serif;font-size:1.15rem;line-height:2.1;font-variant-numeric:lining-nums}
+article .f{background:linear-gradient(135deg,var(--card),var(--soft));color:var(--ink);border:2px solid var(--sea);border-radius:16px;padding:14px 10px;white-space:normal;overflow:visible;text-align:center;direction:ltr;font-size:clamp(1.05rem,4.6vw,1.35rem);font-weight:600;overflow-wrap:anywhere}
+.f>div{margin:8px 0}.f sub{font-size:.68em;color:var(--sea)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.5}
+.fr>span:first-child{border-bottom:2px solid var(--sea);padding:0 6px}.fr>span+span{padding:0 6px}
+.done{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-weight:700;color:var(--sea)}.done input{width:22px;height:22px;accent-color:var(--sea)}.bar{margin:16px 0;text-align:center;font-weight:700}.bar progress{width:100%;height:14px;accent-color:var(--sea)}
+:root{--bg:#eef1f8;--card:#fff;--ink:#172033;--line:#dde3ef;--sea:#1d4ed8}
+#c1{--sea:#0f766e;--two:#0e7490;--soft:#e2f5f1}#c2{--sea:#6d28d9;--two:#4338ca;--soft:#f0eaff}#c3{--sea:#b45309;--two:#be123c;--soft:#fff1dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f1d;--card:#141c30;--ink:#e9edf8;--line:#29334d;--sea:#8fb4ff}
+#c1{--sea:#2dd4bf;--soft:#10302f}#c2{--sea:#a78bfa;--soft:#251d48}#c3{--sea:#fbbf24;--soft:#35250f}}
+body{background:var(--bg)}
+section h2{border-radius:24px;padding:34px 18px;color:#fff;background:linear-gradient(120deg,var(--sea),var(--two),var(--sea));background-size:220% 100%;animation:flow 7s ease-in-out infinite}
+@keyframes flow{50%{background-position:100% 0}}
+section article{position:relative;margin:30px 0;margin-inline-start:14px;padding:0 18px 18px;background:var(--card);border-radius:22px;box-shadow:0 14px 34px #1720331a}
+article::after{content:"";position:absolute;inset-inline-start:-12px;top:18px;bottom:-30px;width:4px;border-radius:4px;background:linear-gradient(var(--sea),transparent)}
+article h3{margin:0 -18px 16px;padding:16px 18px;border:0;border-radius:22px 22px 0 0;color:#fff;background:linear-gradient(120deg,var(--sea),var(--two));font-size:1.2rem}
+article h3::before{background:#fff;color:#111;border-radius:50%;box-shadow:0 0 0 5px #fff4}
+article p{font-size:1.04rem}
+article ul{counter-reset:p}
+article li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:10px 12px}
+article li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:8px;background:var(--sea);color:var(--card);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+article .en{background:var(--soft);color:var(--ink);border-radius:14px;border-left:6px solid var(--sea);box-shadow:none}
+article details{border:0;background:var(--soft);border-radius:14px}
+details[open]>:not(summary){animation:up .45s ease both}
+.play{border-radius:99px;padding:12px;background:linear-gradient(120deg,var(--sea),var(--two));color:#fff;transition:transform .15s}
+.play:active,.big:active{transform:scale(.96)}
+figure{animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.js article{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js article li{opacity:0;transform:translateY(18px);transition:.45s}
+.js article.in{opacity:1;transform:none}.js article.in li{opacity:1;transform:none;transition-delay:calc(var(--i)*.12s + .2s)}
+section{animation:up .5s ease}
+#home header,#home .big,#home footer{animation:up .6s ease both}
+#home .big:nth-child(2){animation-delay:.12s}#home .big:nth-child(3){animation-delay:.24s}
+#prog{position:fixed;top:0;right:0;height:5px;width:0;z-index:5;background:linear-gradient(90deg,#2dd4bf,#a78bfa,#fbbf24)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js article,.js article li{opacity:1;transform:none}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+main{width:100%;overflow-x:clip}
+section,article,figure,.pair>*,li{min-width:0}
+article,li,p{overflow-wrap:anywhere}
+.social{flex-wrap:wrap}
+.modes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:16px 0}.modes button{padding:22px 8px;font-size:1.2rem;font-weight:700;border:2px solid var(--sea);border-radius:18px}.modes button[aria-pressed=true]{background:var(--sea);color:var(--card)}article[hidden]{display:none}
+.hook{background:var(--soft);border:2px dashed var(--sea);border-radius:14px;padding:10px 12px}
+.dg{width:100%;fill:var(--soft);stroke:var(--sea);stroke-width:2}.dg text{fill:var(--ink);stroke:none;font:bold 14px serif}
+.step{margin-top:18px}.step b{display:flex;gap:8px;align-items:center}.step i{font-style:normal;background:var(--sea);color:var(--card);border-radius:50%;min-width:30px;height:30px;display:grid;place-items:center}
+.step p{margin:4px 0}.test{width:100%;font-weight:700}
+.testing .step .f{filter:blur(8px);cursor:pointer;user-select:none}.testing .step .f.show{filter:none}
+.vip{display:block;margin-top:6px;background:#c62828;color:#fff;border-radius:99px;font-size:.72rem;padding:2px 6px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+body,button,.f~p{font-family:"Readex Pro",Tahoma,sans-serif}
+h2,article h3,.modes button,.step b,figcaption,.big span,.test,.play{font-family:"Alexandria","Readex Pro",sans-serif;font-weight:700}
+section h2{font-weight:900;font-size:1.55rem;line-height:1.7;text-shadow:0 3px 12px #0004}
+header h1,header h1 em,.big b{font-family:"Reem Kufi","Alexandria",sans-serif}
+header h1 em{line-height:1.45;background:linear-gradient(100deg,#0f9d8a,#6d5ef0,#e08a1e,#0f9d8a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s ease-in-out infinite;filter:drop-shadow(0 4px 10px #0003)}
+.big small,.hook,article p,article li{font-weight:300}.hook b{font-weight:700}
+.tank{position:relative;width:120px;height:130px;margin:0 auto 8px;border:4px solid var(--sea);border-top-width:0;border-radius:0 0 30px 30px;overflow:hidden;background:var(--card)}
+.water{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--sea);opacity:.55;transition:height .8s cubic-bezier(.3,1.4,.5,1)}
+.water::before{content:"";position:absolute;left:-10px;right:-10px;top:-7px;height:14px;background:radial-gradient(circle at 10px 14px,var(--sea) 10px,transparent 11px) 0 0/22px 14px;animation:ripple 1.2s linear infinite}
+@keyframes ripple{to{background-position:22px 0}}
+.water[style*="height: 0%"]::before{display:none}
+.tank b{position:relative;display:block;margin-top:46px;font-size:1.5rem;color:var(--ink)}
+article ul{display:grid;gap:12px}
+article li{display:block;margin:0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--sea);border-radius:12px;box-shadow:0 4px 14px #1720330f}
+article li::before{content:none}
+li>.term{display:block;color:var(--sea);font:700 1.08rem "Alexandria",sans-serif;margin-bottom:4px}
+.def{margin:22px 0 14px;border:2px solid var(--sea);border-radius:16px;padding:6px 16px;background:var(--soft)}
+.def>span{display:inline-block;transform:translateY(-19px);background:var(--sea);color:var(--card);border-radius:99px;padding:0 14px;font-weight:700;font-size:.85rem}
+.def p{margin:-12px 0 8px;text-align:left;font:600 1.15rem/1.8 "STIX Two Text",serif}
+.def mark{background:none;color:var(--sea);font-weight:700}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.vs{border:1px solid var(--line);border-top:6px solid var(--sea);border-radius:16px;padding:12px;text-align:center}
+.vs h4{margin:0;color:var(--sea);font:900 1.2rem "Alexandria",sans-serif}
+.vs svg{width:100%;fill:none;stroke:var(--sea);stroke-width:3}.vs circle{fill:var(--sea);stroke:none}
+.vs dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}.vs dt,.vs dd{margin:0;padding:4px;border-radius:8px;background:var(--soft)}.vs dt{font-weight:700}
+.bar{margin:18px 0;padding:22px 12px 16px;border-radius:26px;background:linear-gradient(160deg,#0f1c4d,#1b0f45 55%,#06323f);color:#fff;box-shadow:0 14px 30px #0f1c4d55}
+.bar .tank{width:150px;height:170px;border:3px solid #bfeaff;border-radius:26px 26px 60px 60px;background:#ffffff14;box-shadow:0 0 26px #38d9ff66,inset 0 0 22px #ffffff30}
+.tank::after{content:"";position:absolute;top:14px;bottom:30px;left:12px;width:10px;border-radius:9px;background:linear-gradient(#ffffffaa,#ffffff10);z-index:2}
+.bar .water{opacity:1;background:linear-gradient(180deg,#5ffbf1,#1fa2ff 50%,#7b2ff7)}
+.bar .water::before{background:radial-gradient(circle at 12px 14px,#5ffbf1 12px,transparent 13px) 0 0/26px 14px}
+.bar .water::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffffcc 2px,transparent 3px) 0 0/34px 46px,radial-gradient(circle,#ffffff88 3px,transparent 4px) 17px 20px/52px 64px;animation:bubbles 4s linear infinite}
+@keyframes bubbles{to{background-position:0 -46px,17px -44px}}
+.bar .tank b{z-index:3;margin-top:62px;color:#fff;font:900 2.1rem "Alexandria",sans-serif;text-shadow:0 2px 10px #000b}
+.bar>span{display:inline-block;margin-top:8px;padding:6px 18px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff40}
+.subtop{display:none;position:sticky;top:8px;z-index:4;align-items:center;gap:12px;padding:8px;background:var(--card);border:2px solid var(--sea);border-radius:16px;box-shadow:0 8px 20px #0003}
+.subtop button{flex:none;padding:6px 18px;background:var(--sea);color:var(--card);font-weight:700}
+.subtop strong{color:var(--sea)}
+section.inmode>.subtop{display:flex}
+section.inmode>h2,section.inmode>.bar,section.inmode>.modes,section.inmode>.back{display:none}
+section.slide{animation:screen .4s ease}
+@keyframes screen{from{opacity:0;transform:translateY(40px)}}
+.modes{grid-auto-flow:row;gap:14px}
+#qbtn{display:block;width:100%;margin:16px 0;padding:22px;border:0;border-radius:22px;font:700 1.3rem "Alexandria",sans-serif;color:#fff;background:linear-gradient(120deg,#1d4ed8,#6d28d9);cursor:pointer}
+#quiz{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--bg);color:var(--ink);padding:12px}
+#quiz[hidden]{display:none}
+#quiz>div{max-width:640px;margin:auto}
+#qtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;background:var(--card);border:2px solid var(--sea);border-radius:16px;font-weight:700}
+#quiz button{font-family:inherit;cursor:pointer}
+#qtop button,#qsend,#qagain{padding:8px 18px;border:0;border-radius:10px;background:var(--sea);color:var(--card);font-weight:700}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:16px 0}
+.qc small{color:var(--sea);font-weight:700}.qc h4{margin:6px 0 12px;font-size:1.05rem;line-height:1.8}
+.qc button{display:block;width:100%;margin:8px 0;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:1rem;text-align:start;unicode-bidi:plaintext}
+#qsend[hidden]{display:none}.qc button.sel{border-color:var(--sea);background:var(--soft,#1d4ed82e);box-shadow:inset 0 0 0 2px var(--sea);font-weight:700}
+.qc button.ok{border-color:#16a34a;background:#16a34a2e}.qc button.no{border-color:#dc2626;background:#dc26262e}
+#qtop{flex-wrap:wrap}#qscale{flex:0 0 100%;height:10px;border-radius:9px;background:var(--line);overflow:hidden}#qscale i{display:block;height:100%;width:0;background:var(--sea);transition:width .4s}
+#qres{text-align:center;border:3px solid var(--sea)}#qres b{display:block;font-size:2.6rem;color:var(--sea)}#qres .g{height:16px;border-radius:9px;background:linear-gradient(90deg,#dc2626,#f59e0b,#16a34a);position:relative;direction:ltr;margin:12px 0}#qres .g i{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:var(--ink);border-radius:4px}
+#qsend,#qagain{width:100%;padding:14px;margin-bottom:24px}
+:root,#c1,#c2,#c3{--bg:#f3f6f7;--card:#fff;--ink:#17262e;--line:#d8e2e6;--sea:#155e75;--two:#1e4e63;--soft:#e6f0f3}
+@media(prefers-color-scheme:dark){:root,#c1,#c2,#c3{--bg:#0f171b;--card:#172329;--ink:#e6eef1;--line:#2b3c44;--sea:#7cc4d6;--two:#5aa6ba;--soft:#1d2f37}
+section h2,article h3,#qbtn,.play{color:#0f171b!important}}
+#qbtn{background:var(--sea);color:#fff}
+header h1 em{background-image:linear-gradient(var(--sea),var(--sea))}
+.bar{background:#163843;box-shadow:none}
+.bar .water{background:#4fa9bf}.bar .water::before{background:radial-gradient(circle at 12px 14px,#4fa9bf 12px,transparent 13px) 0 0/26px 14px}
+.bar .tank{box-shadow:none}
+#prog{background:var(--sea)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.logo{display:block;width:230px;max-width:70%;margin:12px auto 4px;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 10px 18px #854F6C88)}
+.logo svg{display:block;width:100%}
+.lw{animation:lwave 2.4s linear infinite}@keyframes lwave{to{transform:translateX(60px)}}
+@media(prefers-reduced-motion:reduce){.logo,.lw{animation:none}}
+</style>
+<style>html.uk :is(p,li,h1,h2,h3,h4,small,span,strong,button,div,td,label){unicode-bidi:plaintext}</style>
+</head>
+<body>
+<main>
+<input type="radio" name="v" id="r0" checked><input type="radio" name="v" id="r1"><input type="radio" name="v" id="r2"><input type="radio" name="v" id="r3"><div id="home">
+<header><h1>مراجعة كاملة<span class="logo" role="img" aria-label="7RB"><svg viewBox="0 0 260 120" direction="ltr" aria-hidden="true">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE4D8"/><stop offset=".55" stop-color="#DFB6B2"/><stop offset="1" stop-color="#c77aa0"/></linearGradient>
+<linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#522B5B"/><stop offset="1" stop-color="#2B124C"/></linearGradient>
+<clipPath id="lc"><rect x="8" y="8" width="244" height="104" rx="34"/></clipPath></defs>
+<rect x="8" y="8" width="244" height="104" rx="34" fill="url(#lbg)"/>
+<g clip-path="url(#lc)"><path class="lw" d="M-60 92q15-10 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V130H-60Z" fill="#854F6C" opacity=".75"/></g>
+<rect x="8" y="8" width="244" height="104" rx="34" fill="none" stroke="url(#lg)" stroke-width="3"/>
+<text x="130" y="80" text-anchor="middle" font-family="'Alexandria','Arial Black',sans-serif" font-weight="900" font-size="60" letter-spacing="4" fill="url(#lg)">7RB</text>
+<path d="M222 22c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18Z" fill="url(#lg)"/>
+</svg></span><em>ميكانيكا موائع</em></h1>
+<svg class="wave" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12q15-12 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+</header>
+<div class="list"><label class="big" for="r1"><b>1</b><span>الباب الأول<small>مقدمة ومفاهيم أساسية</small></span></label><label class="big" for="r2"><b>2</b><span>الباب التاني<small>خواص الموائع</small></span></label><label class="big" for="r3"><b>3</b><span>الباب التالت<small>الطاقة والكفاءة</small></span></label></div>
+<footer><p>للتواصل معايا</p><div class="social">
+<a class="wa" aria-label="واتساب" href="https://wa.me/201091139568" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size:1.5em;vertical-align:middle;margin-inline-end:8px"></i></a>
+<a class="tg" aria-label="تليجرام" href="https://t.me/HRBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true" style="font-size:1.5em;vertical-align:middle;margin-inline-end:8px"></i></a>
+</div></footer></div>
+
+<section id="c1"><label class="back" for="r0">رجوع للأبواب</label>
+<h2>الباب الأول: مقدمة ومفاهيم أساسية</h2>
+
+<article><h3><span>Fluid Dynamics</span></h3>
+<p>ميكانيكا الموائع بتتسمى كمان Fluid Dynamics، باعتبار المائع الساكن حالة خاصة من الحركة بسرعة صفر.</p></article>
+
+<article><h3><span>What is a Fluid?</span></h3>
+<p>المائع هو المادة في الحالة السائلة أو الغازية.</p>
+<div class="def"><span>التعريف</span><p dir="ltr">A fluid deforms continuously under a shear stress, no matter how small.</p></div>
+<ul><li>الصلب بيقاوم إجهاد القص بتشوه ثابت، والإجهاد يتناسب مع الانفعال (strain).</li>
+<li>المائع بيفضل يتشوه، والإجهاد يتناسب مع معدل الانفعال (strain rate).</li></ul></article>
+
+<article><h3><span>No-Slip Condition</span></h3>
+<p>المائع الملامس لسطح صلب "بيلزق" فيه، وسرعته بالنسبة للسطح = صفر.</p>
+<ul><li>السبب: اللزوجة (viscosity).</li>
+<li>بينتج عنه: velocity profile و boundary layer و skin friction drag.</li></ul></article>
+
+<article><h3><span>Viscous vs Inviscid</span></h3>
+<ul><li><b class="term">Viscous flow</b>تأثير الاحتكاك فيه كبير.</li>
+<li><b class="term">Inviscid region</b>قوى اللزوجة فيها مهملة مقارنة بقوى القصور والضغط (غالباً بعيد عن الأسطح).</li></ul></article>
+
+<article><h3><span>Internal vs External</span></h3>
+<ul><li><b class="term">Internal</b>المائع محاط بالكامل بأسطح صلبة، زي المية في ماسورة.</li>
+<li><b class="term">External</b>سريان غير محدود فوق سطح، زي الهوا حوالين كورة.</li>
+<li><b class="term">Open-channel</b>مجرى مليان جزئياً وله سطح حر، زي الأنهار والترع.</li></ul></article>
+
+<article><h3><span>Compressible vs Incompressible</span></h3>
+<ul><li><b class="term">Incompressible</b>الكثافة شبه ثابتة (السوائل غالباً).</li>
+<li><b class="term">Compressible</b>الكثافة بتتغير بشكل واضح (الغازات).</li></ul>
+<div class="gm"><h4>🎮 اضغط المكبس</h4><div id="pcyl" style="width:140px;height:160px;margin:auto;border:4px solid var(--ink);border-top:0;display:flex;align-items:flex-end"><div id="pfl" style="width:100%;height:150px;background:#854F6C;border-top:12px solid var(--sea);transition:height .5s"></div></div><p id="pmsg" aria-live="polite">اختار المادة وبعدين اضغط</p><button type="button" id="pg">غاز</button><button type="button" id="pl">سائل</button><button type="button" id="pp">⬇️ اضغط</button></div>
+<script>(()=>{const g=i=>document.getElementById(i);let gas=true,n=0;const up=()=>{const h=150-n*(gas?20:1);g('pfl').style.height=h+'px';g('pmsg').textContent=(gas?'غاز: ':'سائل: ')+(!n?'جاهز، اضغط':gas?'الحجم قلّ والكثافة زادت بوضوح ← Compressible':'الحجم تقريباً ما اتغيرش ← Incompressible')};g('pg').onclick=()=>{gas=true;n=0;up()};g('pl').onclick=()=>{gas=false;n=0;up()};g('pp').onclick=()=>{n=n<4?n+1:0;up()}})()</script></article>
+<article><h3><span>Mach Number</span></h3>
+<div class="f"><div>Ma = <span class="fr"><span>V</span><span>c</span></span></div><div>V: speed of flow</div><div>c: speed of sound</div></div>
+<p>سرعة الصوت في الهوا ≈ <bdi>346 m/s</bdi>.</p>
+<ul><li><bdi dir="ltr">Ma = 1 → Sonic</bdi></li><li><bdi dir="ltr">Ma &lt; 1 → Subsonic</bdi></li><li><bdi dir="ltr">Ma &gt; 1 → Supersonic</bdi></li>
+<li>لو <bdi>Ma &lt; 0.3</bdi> (حوالي 100 m/s للهوا) نعتبر الغاز incompressible.</li></ul></article>
+
+<article><h3><span>Laminar vs Turbulent</span></h3>
+<ul><li><b class="term">Laminar</b>طبقات ناعمة ومنظمة (زيوت بسرعة قليلة).</li>
+<li><b class="term">Turbulent</b>عشوائي وفيه تذبذب في السرعة (هوا بسرعة عالية).</li>
+<li><b class="term">Transitional</b>بيتبدل بين الاتنين. والمعيار هو Reynolds number.</li></ul></article>
+
+<article><h3><span>Natural vs Forced</span></h3>
+<ul><li><b class="term">Forced</b>الحركة بوسيلة خارجية زي pump أو fan.</li>
+<li><b class="term">Natural</b>الحركة بسبب buoyancy: الدافي يطلع والبارد ينزل.</li></ul></article>
+
+<article><h3><span>Steady vs Unsteady</span></h3>
+<p>اسأل نفسك سؤال واحد: <b>لو وقفت عند نقطة واحدة في الماسورة وبصيت عليها شوية، هل السرعة هناك بتتغير؟</b></p>
+<ul><li><b class="term">Steady</b>لأ، ثابتة مع الوقت. مثال: حنفية فاتحها على وضع واحد وسايبها.</li>
+<li><b class="term">Unsteady</b>أيوه، بتتغير مع الوقت. مثال: وإنت لسه بتفتح الحنفية أو بتقفلها.</li></ul>
+<p><b>خد بالك:</b> Steady مش معناها إن السرعة واحدة في كل مكان. ممكن تبقى أسرع في الحتة الضيقة، بس عند كل نقطة مبتتغيرش مع الوقت.</p>
+<ul><li><b class="term">Uniform</b>لا تغير مع المكان.</li><li><b class="term">Transient</b>للسريان أثناء التطور (بداية التشغيل). <b>Periodic:</b> يتذبذب حول متوسط ثابت.</li></ul>
+<div class="gm"><h4>🎮 المحقق: السريان إيه؟</h4><p>قيس السرعة عند <b>نفس النقطة</b> 3 مرات، وبعدين احكم.</p><h3 id="sv" dir="ltr">—</h3><button type="button" id="sm">⏱ خد قراءة</button><div><button type="button" id="ss">Steady</button><button type="button" id="su">Unsteady</button></div><p id="so" aria-live="polite"></p><button type="button" id="sn">ماسورة جديدة</button></div>
+<script>(()=>{const g=i=>document.getElementById(i);let st,r;const fresh=()=>{st=Math.random()<.5;r=[];g('sv').textContent='—';g('so').textContent=''};
+g('sm').onclick=()=>{if(r.length>2)return;r.push((st?2:[2,3.5,1.2][r.length])+' m/s');g('sv').textContent=r.join('  →  ')};
+const judge=x=>g('so').textContent=r.length<3?'كمّل الـ 3 قراءات الأول':x===st?(st?'✅ صح: مفيش تغير مع الزمن':'✅ صح: السرعة بتتغير مع الزمن'):'❌ بص على القراءات: اتغيرت ولا لأ؟';
+g('ss').onclick=()=>judge(true);g('su').onclick=()=>judge(false);g('sn').onclick=fresh;fresh()})()</script></article>
+
+<article><h3><span>1D, 2D, 3D Flows</span></h3>
+<p>حسب عدد الاتجاهات اللي السرعة بتتغير فيها. في الماسورة: منطقة الدخول 2D (في <bdi>r, z</bdi>)، والـ fully developed تبقى 1D (في <bdi>r</bdi> بس).</p></article>
+
+<article><h3><span>System و Control Volume</span></h3><div class="def"><span>التعريف</span><p dir="ltr">A <mark>system</mark> is a quantity of matter or a region in space chosen for study.</p></div><p style="text-align:center;font-weight:700;color:var(--sea);margin:12px 0 4px">👇 شوف رسمة للتوضيح</p><div class="cmp"><div class="vs"><h4 dir="ltr">Closed system</h4><small>اسمه كمان control mass</small><svg viewBox="0 0 200 80" dir="ltr"><rect x="55" y="10" width="90" height="60" rx="10"/><circle cx="80" cy="30" r="5"/><circle cx="112" cy="48" r="5"/><circle cx="125" cy="25" r="5"/><path d="M100 79V60M93 67l7-8 7 8"/></svg><p>كمية كتلة ثابتة بندرسها.</p><dl><dt>الكتلة</dt><dd>ما تعديش</dd><dt>الطاقة</dt><dd>تعدي</dd></dl></div><div class="vs"><h4 dir="ltr">Open system</h4><small>اسمه كمان control volume</small><svg viewBox="0 0 200 80" dir="ltr"><rect x="55" y="10" width="90" height="60" rx="10" stroke-dasharray="7 5"/><circle cx="80" cy="30" r="5"/><circle cx="112" cy="48" r="5"/><circle cx="125" cy="25" r="5"/><path d="M8 40H50M42 33l9 7-9 7M150 40H192M184 33l9 7-9 7"/></svg><p>منطقة في الفراغ، غالباً حوالين compressor أو turbine أو nozzle.</p><dl><dt>الكتلة</dt><dd>تعدي</dd><dt>الطاقة</dt><dd>تعدي</dd></dl></div></div></article>
+
+<article><h3><span>مسألة 1-12</span></h3>
+<p>احسب كتلة ووزن الهوا في غرفة <bdi>6×6×8 m</bdi>، والكثافة <bdi>1.16 kg/m³</bdi>.</p>
+<details><summary>الحل</summary><div class="f"><div>V = 6×6×8</div><div>= 288 m³</div><div>m = ρV</div><div>= 1.16×288</div><div>= 334.08 kg</div><div>W = mg</div><div>= 334.08×9.81 ≈ 3277 N</div></div></details><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> هات حجم الأوضة الأول، اضربه في الكثافة تطلع الكتلة، واضرب الكتلة في 9.81 يطلع الوزن.</p></article>
+
+<article><h3><span>مسألة 1-13</span></h3>
+<p>تانك بلاستيك كتلته <bdi>6 kg</bdi> وحجمه <bdi>0.18 m³</bdi> مليان مية. احسب وزن المجموعة.</p>
+<details><summary>الحل</summary><div class="f"><div>m<sub>water</sub> = 1000×0.18</div><div>= 180 kg</div><div>m<sub>total</sub> = 180 + 6</div><div>= 186 kg</div><div>W = 186×9.81 ≈ 1825 N</div></div></details><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> متنساش إن الوزن للمجموعة: كتلة المية (من حجم التانك) + كتلة التانك الفاضي.</p></article>
+</section>
+
+<section id="c2"><label class="back" for="r0">رجوع للأبواب</label>
+<h2>الباب الثاني: خواص الموائع</h2>
+
+<article><h3><span>Intensive و Extensive</span></h3>
+<ul><li><b class="term">Intensive</b>لا تعتمد على الكتلة (T, P, ρ).</li>
+<li><b class="term">Extensive</b>تعتمد على حجم النظام (الكتلة، الحجم، كمية الحركة).</li></ul><p>هات إزازة مية وصبّ نصها في كوباية. <b>الحرارة والضغط والكثافة</b> في الكوباية زي الإزازة بالظبط، يبقى دي <b>Intensive</b>: مالهاش دعوة بالكمية. أما <b>الكتلة والحجم</b> فاتقسموا، يبقى دي <b>Extensive</b>: بتمشي مع الكمية.</p>
+<div id="ie" style="border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center">
+<div id="ietank" style="margin:auto;width:220px;height:80px;background:#854F6C;border-radius:10px;transition:width .5s"></div>
+<p><b>Extensive (بتتغير)</b><br><bdi dir="ltr" id="ieE">m = 10 kg | V = 10 L</bdi></p>
+<p><b>Intensive (ثابتة)</b><br><bdi dir="ltr">T = 25 °C | P = 100 kPa | ρ = 1000 kg/m³</bdi></p>
+<button type="button" class="play" id="iebtn">✂️ اقسم المية نصين</button></div>
+<script>(()=>{let h=false;const g=i=>document.getElementById(i);g('iebtn').onclick=()=>{h=!h;g('ietank').style.width=h?'110px':'220px';g('ieE').textContent=h?'m = 5 kg | V = 5 L':'m = 10 kg | V = 10 L';g('iebtn').textContent=h?'↩ رجّعها زي ما كانت':'✂️ اقسم المية نصين'}})()</script></article>
+
+<article><h3><span>Continuum</span></h3>
+<p>بنعتبر المائع مادة متصلة متجانسة من غير فراغات. صالح طول ما حجم النظام كبير مقارنة بالمسافة بين الجزيئات.</p></article>
+
+<article><h3><span>Density, SG, Specific Weight</span></h3>
+<div class="f"><div>ρ = <span class="fr"><span>m</span><span>V</span></span> (kg/m³)</div><div>SG = <span class="fr"><span>ρ</span><span>ρ<sub>H₂O</sub></span></span></div><div>(ρ<sub>H₂O</sub> = 1000 at 4°C)</div><div>γs = ρg (N/m³)</div></div><p><b>Property:</b> أي خاصية للنظام (P, T, V…). و <b>Specific volume</b> هو مقلوب الكثافة.</p><div class="f"><div><bdi dir="ltr">v = V / m = 1 / ρ</bdi></div></div><p>مثال: زيت كثافته 800 يبقى <bdi dir="ltr">SG = 800/1000 = 0.8</bdi>، وعشان أقل من 1 بيطفو على المية. والمية:</p><div class="f"><div><bdi dir="ltr">γ = 1000 × 9.81 = 9810 N/m³</bdi></div></div></article>
+
+<article><h3><span>Ideal Gas</span></h3>
+<div class="f"><div>Pv = RT</div><div>P = ρRT</div><div>R = <span class="fr"><span>Ru</span><span>M</span></span></div></div>
+<p><bdi>P</bdi> ضغط مطلق و <bdi>T</bdi> بالكلفن.</p>
+<details><summary>مثال 2-1: هوا في غرفة 4×5×6 m عند 100 kPa و 25°C</summary>
+<div class="f"><div>ρ = <span class="fr"><span>100</span><span>(0.287×298.15)</span></span></div><div>= 1.17 kg/m³</div><div>SG = 0.00117</div><div>m = 1.17×120</div><div>= 140 kg</div></div><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> من قانون الغاز المثالي طلعنا الكثافة، بس لازم الحرارة بالكلفن. بعدها SG بالقسمة على كثافة المية، والكتلة = الكثافة × حجم الأوضة.</p></details><p>لو نفس الغاز بين حالتين:</p><div class="f"><div><bdi dir="ltr">P₁V₁ / T₁ = P₂V₂ / T₂</bdi></div></div></article>
+
+<article><h3><span>Cavitation</span></h3>
+<p>لو ضغط السائل نزل تحت ضغط البخار (vapor pressure) بيتكون فقاعات، ولما تنهار بتعمل موجات ضغط عالية.</p>
+<ul><li>بتقلل الأداء وتعمل تآكل في ريش الـ impeller وضوضاء واهتزاز.</li>
+<li>مهمة جداً في تصميم الـ hydraulic turbines والـ pumps.</li></ul><div class="gm"><h4>التكهّف وتآكل جدار الماسورة</h4><canvas id="cav" width="720" height="440" style="width:100%;border-radius:14px" dir="ltr"></canvas><label>سرعة السريان<input id="cvv" type="range" min="0" max="1" step="0.05" value="0.6"></label><p id="cvm" aria-live="polite"></p><button type="button" id="cvr">ماسورة جديدة</button></div>
+<script>(()=>{const g=i=>document.getElementById(i),cv=g('cav'),c=cv.getContext('2d');let B=[],P=[],S=[];
+const wall=x=>70*Math.exp(-(((x-270)/90)**2));
+const steel=(y0,y1)=>{const q=c.createLinearGradient(0,y0,0,y1);q.addColorStop(0,'#5d6773');q.addColorStop(.5,'#c9d1da');q.addColorStop(1,'#5d6773');return q};
+const shape=(base,edge,d)=>{c.beginPath();c.moveTo(0,base);for(let x=0;x<=720;x+=8)c.lineTo(x,edge+d*wall(x));c.lineTo(720,base);c.fillStyle=steel(base,edge+d*70);c.fill()};
+g('cvr').onclick=()=>{B=[];P=[];S=[]};
+const draw=()=>{requestAnimationFrame(draw);if(!cv.getClientRects().length)return;const v=+g('cvv').value,on=v>.45;
+const w=c.createLinearGradient(0,70,0,370);w.addColorStop(0,'#0b4f7a');w.addColorStop(.5,'#1d8fc4');w.addColorStop(1,'#0b4f7a');c.fillStyle=w;c.fillRect(0,0,720,440);
+c.strokeStyle='#ffffff55';c.lineWidth=2;const t=performance.now()*(.05+v*.3);for(let y=110;y<=330;y+=44){c.setLineDash([26,40]);c.lineDashOffset=-t;c.beginPath();for(let x=0;x<=720;x+=8){const yy=220+(y-220)*(1-wall(x)/150);x?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke()}c.setLineDash([]);
+shape(20,70,1);shape(420,370,-1);
+if(on&&Math.random()<(v-.4)*.7){const top=Math.random()<.5;B.push({x:260+Math.random()*30,top,k:Math.random()*14+8,r:2,end:370+Math.random()*190})}
+B=B.filter(b=>{b.x+=2+v*5;b.r=Math.min(b.k,b.r+.6);const e=b.top?70+wall(b.x):370-wall(b.x),y=e+(b.top?1:-1)*(b.r+2+Math.max(0,b.end-b.x)*.12);
+c.beginPath();c.arc(b.x,y,b.r,0,7);c.fillStyle='#e8fbff99';c.fill();c.strokeStyle='#fff';c.stroke();
+if(b.x<b.end)return true;S.push({x:b.x,y:e,a:1});if(P.length<140)P.push({x:b.x+Math.random()*16-8,y:e+(b.top?-1:1)*(Math.random()*12+4),r:Math.random()*5+3});return false});
+P.forEach(h=>{c.beginPath();c.ellipse(h.x,h.y,h.r*1.3,h.r,0,0,7);c.fillStyle='#1b1410';c.fill();c.strokeStyle='#a5562b';c.stroke()});
+S=S.filter(k=>{c.strokeStyle=`rgba(255,200,80,${k.a})`;c.lineWidth=3;c.beginPath();c.arc(k.x,k.y,(1-k.a)*34+4,0,7);c.stroke();k.a-=.07;return k.a>0});
+c.fillStyle='#fff';c.font='bold 24px Tahoma';c.textAlign='center';c.fillText(on?'P < Pv':'P > Pv',270,228);
+const m=on?`الضغط في الاختناق نزل تحت ضغط البخار: فقاعات بتتكون وتنهار على الجدار. عدد الثقوب: ${P.length}`:'الضغط أعلى من ضغط البخار: مفيش تكهف';if(g('cvm').textContent!==m)g('cvm').textContent=m};draw()})()</script></article>
+
+<article><h3><span>Enthalpy</span></h3>
+<p>مجموع <bdi>u</bdi> و <bdi>Pv</bdi>، و <bdi>P/ρ</bdi> هي الـ flow energy.</p>
+<div class="f"><div>h = u + Pv</div><div>= u + P/ρ</div></div><p><b>الفكرة:</b> علشان المائع يسري لازم حاجة تزقّه قدام. فالمائع المتحرك شايل طاقتين مع بعض، وبنجمعهم في رقم واحد اسمه <b>Enthalpy (h)</b>:</p>
+<ul><li><b class="term">u</b>الطاقة الداخلية، ودي طاقة الجزيئات نفسها ومرتبطة بالحرارة.</li>
+<li><b class="term">P/ρ</b>طاقة السريان (flow energy أو flow work)، ودي الشغل اللازم علشان المائع يتدفق ويفضل السريان مستمر.</li></ul>
+<p>وعلشان <bdi dir="ltr">v = 1/ρ</bdi> يبقى <bdi dir="ltr">Pv = P/ρ</bdi>. وميزتها إنك في المائع السريان تكتب h بدل ما تحسب u وطاقة السريان كل واحدة لوحدها:</p>
+<div class="f"><div><bdi dir="ltr">e flowing = P/ρ + e = h + V²/2 + g z</bdi></div></div>
+</article>
+
+<article><h3><span>Forms of Energy</span></h3><p>أشكال الطاقة: <bdi>thermal, mechanical, kinetic, potential, electrical, magnetic, chemical, nuclear</bdi>. ومجموعهم هو <b>Total energy (E)</b>، ولكل وحدة كتلة <bdi>e</bdi>.</p><ul><li><b class="term">Macroscopic</b>طاقة النظام ككل بالنسبة لمرجع خارجي، زي الحركة والارتفاع.</li><li><b class="term">Internal (u, U)</b>طاقة متعلقة بتركيب الجزيئات ونشاطها.</li><li><b class="term">Thermal</b>الطاقة الحرارية الكامنة جوه النظام.</li></ul><div class="f"><div><bdi dir="ltr">KE = V² / 2</bdi></div><div><bdi dir="ltr">PE = g z</bdi></div></div></article>
+<article><h3><span>Total Energy of Flowing Fluid</span></h3><p>المائع اللي بيسري معاه كمان flow energy <bdi dir="ltr">(P/ρ)</bdi>، وهي متجمعة مع u جوه الـ enthalpy.</p><div class="f"><div><bdi dir="ltr">e flowing = P/ρ + e</bdi></div><div><bdi dir="ltr">= h + V²/2 + g z</bdi></div></div></article>
+<article><h3><span>Specific Heats</span></h3><ul><li><b class="term">Cv</b>الحرارة اللازمة لرفع وحدة كتلة درجة واحدة والحجم ثابت.</li><li><b class="term">Cp</b>نفس الكلام والضغط ثابت.</li></ul><p>للغاز المثالي:</p><div class="f"><div><bdi dir="ltr">du = Cv dT</bdi></div><div><bdi dir="ltr">dh = Cp dT</bdi></div><div><bdi dir="ltr">Δu ≈ Cv,avg ΔT</bdi></div><div><bdi dir="ltr">Δh ≈ Cp,avg ΔT</bdi></div></div><p>للـ incompressible:</p><div class="f"><div><bdi dir="ltr">Cp ≈ Cv ≈ C</bdi></div><div><bdi dir="ltr">Δu ≈ C avg ΔT</bdi></div><div><bdi dir="ltr">Δh ≈ C avg ΔT + ΔP/ρ</bdi></div></div></article>
+<article><h3><span>Coefficient of Compressibility</span></h3>
+<p>وبيتسمى bulk modulus of elasticity.</p>
+<div class="f"><div>κ = −v (∂P/∂v)<sub>T</sub></div><div>= ρ (∂P/∂ρ)<sub>T</sub> (Pa)</div></div>
+<p>للغاز المثالي: <bdi>κ = P</bdi>.</p><p>للغاز المثالي والحرارة ثابتة:</p><div class="f"><div><bdi dir="ltr">Δρ / ρ = ΔP / P</bdi></div></div></article>
+
+<article><h3><span>Coefficient of Volume Expansion</span></h3>
+<p>كثافة المائع غالباً بتتأثر بالحرارة أكتر من الضغط.</p>
+<div class="f"><div>β = (1/v)(∂v/∂T)<sub>P</sub></div><div>= −(1/ρ)(∂ρ/∂T)<sub>P</sub> (1/K)</div></div>
+<p>للغاز المثالي: <bdi>β = 1/T</bdi>.</p></article>
+
+<article><h3><span>Viscosity</span></h3>
+<p>زي ما بيحصل احتكاك بين جسمين صلبين عكس اتجاه الحركة، المائع كمان فيه مقاومة داخلية للحركة.</p>
+<div class="f"><div>T = FR</div><div>= μ <span class="fr"><span>2πR³ωL</span><span>ℓ</span></span></div><div>= μ <span class="fr"><span>4π²R³ṅL</span><span>ℓ</span></span></div></div><p>القوة بتزيد مع السرعة والمساحة، وتقل لما المسافة بين السطحين تكبر:</p><div class="f"><div><bdi dir="ltr">F = μ A V / l</bdi></div><div><bdi dir="ltr">μ (Pa·s)</bdi></div></div><p>والسريان <bdi>Q</bdi> في ماسورة بيعتمد على اللزوجة ونصف القطر R ومعدل هبوط الضغط <bdi dir="ltr">ΔP/L</bdi>.</p></article>
+
+<article><h3><span>مثال 2-3: Viscometer</span></h3>
+<p><bdi>L=0.4 m, R=0.06 m, ℓ=0.0015 m, ṅ=300 rpm, T=1.8 N·m</bdi></p>
+<div class="f"><div>μ = <span class="fr"><span>Tℓ</span><span>(4π²R³ṅL)</span></span></div><div>ṅ = <span class="fr"><span>300</span><span>60</span></span></div><div>= 5 s⁻¹</div><div>μ = 0.158 N·s/m²</div></div><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> حوّل اللفات من دقيقة لثانية (اقسم على 60)، وبعدين عوّض في قانون الفيسكوميتر وطلّع اللزوجة.</p></article>
+
+<article><h3><span>Surface Tension</span></h3>
+<p>قوة الشد لكل وحدة طول على سطح السائل، بسبب التجاذب بين الجزيئات. وحدتها <bdi>N/m</bdi> أو <bdi>J/m²</bdi>.</p>
+<div class="f"><div>F = 2bσs (liquid film on a wire frame)</div></div><p>الشغل = القوة × المسافة:</p><div class="f"><div><bdi dir="ltr">W = F × x</bdi></div></div><h4>الحكاية من الأول</h4>
+<p><b>1)</b> الجزيء اللي <b>في نص المية</b> حواليه جزيئات من كل ناحية، وكلها بتشده، فالشد بيلغي بعضه.</p>
+<p><b>2)</b> الجزيء اللي <b>على السطح</b> مفيش فوقه مية، فالشد عليه لجوه أكتر. علشان كده السطح بيحاول يصغر، وكأنه جلدة مشدودة. ومن هنا نقطة المية بتبقى مدورة.</p>
+<p><b>3)</b> قوة الشد دي على <b>كل متر طول</b> من السطح اسمها Surface tension، ورمزها <bdi>σ</bdi> ووحدتها <bdi>N/m</bdi>.</p>
+<p><b>4)</b> علشان تجيب القوة، اضرب σ في الطول. وفي غشاء السائل عندنا وشّين، فالطول بيتحسب مرتين: <bdi dir="ltr">F = 2bσ</bdi>.</p>
+</article>
+
+<article><h3><span>مسألة 2-10</span></h3>
+<p><bdi>L=5 ft</bdi>، القطر الداخلي للأسطوانة الخارجية <bdi>6 in</bdi>، الخلوص <bdi>0.035 in</bdi>، <bdi>250 rpm</bdi>، <bdi>T=1.2 lbf·ft</bdi>. احسب <bdi>μ</bdi>.</p>
+<details><summary>الحل</summary><p>الأسطوانة الخارجية هي اللي بتلف، فأخدنا <bdi>R = 3 in</bdi>.</p>
+<div class="f"><div>R = 0.25 ft</div><div>ℓ = <span class="fr"><span>0.035</span><span>12</span></span></div><div>= 0.002917 ft</div><div>ṅ = <span class="fr"><span>250</span><span>60</span></span></div><div>= 4.167 s⁻¹</div><div>μ = <span class="fr"><span>Tℓ</span><span>(4π²R³ṅL)</span></span> ≈ 2.72×10⁻⁴ lbf·s/ft²</div></div></details><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> نفس فكرة الفيسكوميتر. حوّل كل البوصات لقدم (اقسم على 12) واللفات لثانية، وبعدين عوّض.</p></article>
+
+<article><h3><span>مسألة 2-11</span></h3>
+<p>لوح <bdi>30×30 cm</bdi> بيتسحب بسرعة <bdi>V = 3 m/s</bdi> في زيت سمكه <bdi>3.6 mm</bdi> و <bdi>μ = 0.027 Pa·s</bdi>، بين لوح ثابت ولوح سرعته <bdi>Vw = 0.3 m/s</bdi>.</p>
+<details><summary>طريقة الحل</summary>
+<p>رسمة المسألة مش موجودة في الملف. محتاجين منها <bdi>h1</bdi> (ناحية اللوح الثابت) و <bdi>h2</bdi> (ناحية المتحرك) واتجاه <bdi>Vw</bdi>.</p>
+<div class="f"><div>F = μA [ V/h1 + (V ± Vw)/h2 ]</div><div>A = 0.09 m²</div></div>
+<p>علامة <bdi>+</bdi> لو <bdi>Vw</bdi> عكس اتجاه اللوح، و <bdi>−</bdi> لو نفس الاتجاه. ولو عكس، السرعة صفر على بعد <bdi>y = h2·Vw/(V+Vw)</bdi> من اللوح المتحرك.</p></details><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> اللوح المتحرك عليه احتكاك من الناحيتين، فبنجمع قوة كل طبقة زيت. والإشارة على حسب اتجاه اللوح التاني.</p></article>
+<article data-proof="1"><h3><span>إثبات Continuity equation</span></h3><p class="hook">احفظها كده: <b>كتلة ← حجم ← مساحة × مسافة ← سرعة × زمن</b></p><p style="text-align:center;font-weight:700;color:var(--sea);margin:12px 0 4px">👇 شوف رسمة للتوضيح</p><svg class="dg" viewBox="0 0 320 130" dir="ltr"><path d="M20 15H120C160 15 160 45 200 45H300V85H200C160 85 160 115 120 115H20Z"/><rect x="50" y="15" width="30" height="100"/><rect x="230" y="45" width="55" height="40"/><text x="45" y="70">A₁ v₁</text><text x="232" y="70">A₂ v₂</text><text x="52" y="128">Δx₁</text><text x="245" y="105">Δx₂</text></svg><button class="test" type="button">اختبر حفظك</button><div class="step"><b><i>1</i>الكتلة محفوظة</b><p>اللي يدخل الماسورة في زمن Δt لازم يطلع قده.</p><div class="f"><div>Δm₁ = Δm₂</div></div></div><div class="step"><b><i>2</i>حوّل الكتلة لحجم</b><p>لأن m = ρV.</p><div class="f"><div>ρΔV₁ = ρΔV₂</div></div></div><div class="step"><b><i>3</i>الحجم = مساحة × مسافة</b><p>والكثافة تتشال من الطرفين لأنها ثابتة (incompressible).</p><div class="f"><div>A₁Δx₁ = A₂Δx₂</div></div></div><div class="step"><b><i>4</i>المسافة = سرعة × زمن</b><p>عوّض عن Δx واشطب Δt.</p><div class="f"><div>A₁v₁Δt = A₂v₂Δt</div></div></div><div class="step"><b><i>5</i>النتيجة</b><p>المساحة تصغر، السرعة تكبر.</p><div class="f"><div>A₁v₁ = A₂v₂</div><div>Av = const</div><div>Q = Av (m³/s)</div><div>ṁ = ρQ (kg/s)</div></div></div></article><article data-proof="1"><h3><span>إثبات Bernoulli's equation</span></h3><p class="hook">احفظها كده: <b>قوة ← شغل ← صافي الشغل ← طاقة حركة ووضع ← اقسم على ΔV ← رتّب</b><br>الفروض: steady, incompressible, inviscid, along a streamline.</p><p style="text-align:center;font-weight:700;color:var(--sea);margin:12px 0 4px">👇 شوف رسمة للتوضيح</p><svg class="dg" viewBox="0 0 320 170" dir="ltr"><path d="M20 105H90C160 105 160 20 230 20H300V60H235C180 60 170 140 95 140H20Z"/><path fill="none" d="M10 160H310M35 140V160M290 60V160"/><text x="30" y="128">P₁ v₁ →</text><text x="235" y="45">P₂ v₂</text><text x="42" y="156">y₁</text><text x="268" y="115">y₂</text></svg><button class="test" type="button">اختبر حفظك</button><div class="step"><b><i>1</i>القوة عند الطرفين</b><p>القوة = ضغط × مساحة.</p><div class="f"><div>F₁ = P₁A₁</div><div>F₂ = P₂A₂</div></div></div><div class="step"><b><i>2</i>الشغل عند كل طرف</b><p>W₂ سالب لأن F₂ عكس اتجاه الحركة.</p><div class="f"><div>W₁ = F₁Δx₁ = P₁ΔV</div><div>W₂ = −F₂Δx₂ = −P₂ΔV</div></div></div><div class="step"><b><i>3</i>صافي الشغل</b><p>اجمعهم، و ΔV واحد لأن المائع incompressible.</p><div class="f"><div>W<sub>net</sub> = (P₁ − P₂)ΔV</div></div></div><div class="step"><b><i>4</i>الشغل = التغير في الطاقة</b><p>طاقة حركة + طاقة وضع.</p><div class="f"><div>W<sub>net</sub> = ΔKE + ΔPE</div></div></div><div class="step"><b><i>5</i>اكتب الطاقتين</b><p>دايماً (النهاية − البداية).</p><div class="f"><div>ΔKE = <span class="fr"><span>1</span><span>2</span></span>Δm v₂² − <span class="fr"><span>1</span><span>2</span></span>Δm v₁²</div><div>ΔPE = Δm g y₂ − Δm g y₁</div></div></div><div class="step"><b><i>6</i>اقسم على ΔV</b><p>وافتكر إن Δm / ΔV = ρ.</p><div class="f"><div>P₁ − P₂ = <span class="fr"><span>1</span><span>2</span></span>ρ(v₂² − v₁²)</div><div>+ ρg(y₂ − y₁)</div></div></div><div class="step"><b><i>7</i>رتّب</b><p>كل اللي رقمه 1 في ناحية، وكل اللي رقمه 2 في ناحية.</p><div class="f"><div>P₁ + <span class="fr"><span>1</span><span>2</span></span>ρv₁² + ρgy₁</div><div>= P₂ + <span class="fr"><span>1</span><span>2</span></span>ρv₂² + ρgy₂</div><div>P + <span class="fr"><span>1</span><span>2</span></span>ρv² + ρgy = const</div></div></div></article></section>
+
+<section id="c3"><label class="back" for="r0">رجوع للأبواب</label>
+<h2>الباب الثالث: الطاقة والكفاءة</h2>
+
+<article><h3><span>Mechanical Efficiency</span></h3><p class="hook">القاعدة الذهبية لكل الباب: <b>الكفاءة = اللي استفدته ÷ اللي دفعته</b></p>
+<p>الطاقة الميكانيكية مش بتتحول كلها؛ جزء بيضيع حرارة بسبب الاحتكاك. عشان كده <b dir="ltr">E out = E in − E loss</b>.</p>
+<ul><li>الكفاءة دايماً بين 0 و 1 (0% إلى 100%). لو طلعت أكبر من 1 يبقى قلبت البسط والمقام.</li><li>مثال: كفاءة 74% معناها 26% من الداخل ضاع حرارة.</li></ul>
+<div class="f"><div>η<sub>mech</sub> = <span class="fr"><span>E<sub>out</sub></span><span>E<sub>in</sub></span></span></div><div>= 1 − <span class="fr"><span>E<sub>loss</sub></span><span>E<sub>in</sub></span></span></div></div></article>
+
+<article><h3><span>Pump و Turbine Efficiency</span></h3><p class="hook">احفظها: <b>المضخة بتدّي المية، والتوربينة بتاخد من المية</b></p>
+<ul><li><b class="term">Pump</b>بتدفع شغل عمود (shaft in) وتستفيد زيادة طاقة المية. يبقى المية فوق (في البسط).</li><li><b class="term">Turbine</b>بتدفع من طاقة المية وتستفيد شغل عمود (shaft out). يبقى المية تحت (في المقام).</li><li>القيمة المطلقة |ΔĖ| عشان طاقة المية بتقل في التوربينة، ومش عايزين كفاءة بالسالب.</li></ul>
+<div class="f"><div>η<sub>pump</sub> = <span class="fr"><span>ΔĖ<sub>fluid</sub></span><span>Ẇ<sub>shaft,in</sub></span></span></div><div>= <span class="fr"><span>Ẇ<sub>pump,u</sub></span><span>Ẇ<sub>pump</sub></span></span></div><div>η<sub>turbine</sub> = <span class="fr"><span>Ẇ<sub>shaft,out</sub></span><span>|ΔĖ<sub>fluid</sub>|</span></span></div><div>= <span class="fr"><span>Ẇ<sub>turbine</sub></span><span>Ẇ<sub>turbine,e</sub></span></span></div></div></article>
+
+<article><h3><span>Motor, Generator, Overall</span></h3><p class="hook">احفظها: <b>Motor: كهربا ← حركة. Generator: حركة ← كهربا</b></p>
+<ul><li>المقام دايماً هو الداخل: الموتور داخله كهربا، والمولد داخله شغل عمود.</li><li>الـ Overall لجهازين ورا بعض = <b>حاصل ضرب</b> الكفاءتين، مش جمعهم.</li><li>مثال: موتور 0.9 ومضخة 0.8 يبقى الكلي 0.72.</li></ul>
+<div class="f"><div>η<sub>motor</sub> = <span class="fr"><span>Ẇ<sub>shaft,out</sub></span><span>Ẇ<sub>elec,in</sub></span></span></div><div>η<sub>gen</sub> = <span class="fr"><span>Ẇ<sub>elec,out</sub></span><span>Ẇ<sub>shaft,in</sub></span></span></div><div>η<sub>pump-motor</sub> = η<sub>pump</sub>·η<sub>motor</sub></div><div>= <span class="fr"><span>ΔĖ<sub>fluid</sub></span><span>Ẇ<sub>elec,in</sub></span></span></div><div>η<sub>turb-gen</sub> = η<sub>turb</sub>·η<sub>gen</sub></div><div>= <span class="fr"><span>Ẇ<sub>elec,out</sub></span><span>|ΔĖ<sub>fluid</sub>|</span></span></div></div></article><article><h3><span>قوانين حل المسائل</span></h3><p class="hook">خطوات أي مسألة: <b>معدل الكتلة، بعده طاقة المية، بعده الكفاءة</b></p><p>1. معدل الكتلة: الكثافة في معدل الحجم.</p><div class="f"><div>ṁ = ρQ</div></div><p>2. التغير في طاقة المية: ضغط + سرعة + ارتفاع (الخارج ناقص الداخل).</p><div class="f"><div>ΔĖ = ṁ [ <span class="fr"><span>P₂ − P₁</span><span>ρ</span></span></div><div>+ α <span class="fr"><span>V₂² − V₁²</span><span>2</span></span> + g(z₂ − z₁) ]</div></div><p>3. لو الارتفاع بس هو اللي اتغير:</p><div class="f"><div>ΔĖ = ṁgh</div></div><p>4. الطاقة الضايعة بتسخّن المية:</p><div class="f"><div>E<sub>loss</sub> = ṁcΔT</div><div>ΔT = <span class="fr"><span>E<sub>loss</sub></span><span>ṁc</span></span></div></div><p>5. توربينة فيها فقد في المواسير:</p><div class="f"><div>h<sub>turbine</sub> = z₁ − h<sub>L</sub></div></div></article>
+
+<article><h3><span>مثال: Turbine–Generator من بحيرة</span></h3>
+<p><bdi>h=50 m, ṁ=5000 kg/s, Ẇ_elec=1862 kW, η_gen=0.95</bdi></p>
+<div class="f"><div>gh = 9.81×50</div><div>= 0.491 kJ/kg</div><div>|ΔĖ| = 5000×0.491</div><div>= 2455 kW</div><div>η<sub>overall</sub> = <span class="fr"><span>1862</span><span>2455</span></span> ≈ 0.76</div><div>η<sub>turbine</sub> = <span class="fr"><span>0.76</span><span>0.95</span></span></div><div>= 0.80</div><div>Ẇ<sub>shaft</sub> = 0.80×2455 ≈ 1960 kW</div></div><p style="background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0"><b>الفكرة ببساطة:</b> احسب طاقة المية المتاحة، والكفاءة الكلية = الكهربا ÷ الطاقة دي. اقسمها على كفاءة المولد تطلع كفاءة التوربينة.</p></article>
+
+<article><h3><span>مثال: كفاءة المضخة وارتفاع الحرارة</span></h3>
+<p><bdi>50 L/s, P: 100→300 kPa, motor 15 kW, η_motor=0.9</bdi></p>
+<div class="f"><div>Ẇ<sub>shaft</sub> = 0.9×15</div><div>= 13.5 kW</div><div>ΔĖ = 50×(300−100)/1000</div><div>= 10 kW</div><div>η<sub>pump</sub> = <span class="fr"><span>10</span><span>13.5</span></span></div><di
